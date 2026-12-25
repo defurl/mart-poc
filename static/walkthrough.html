@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-Mart Demo · Client Walkthrough &amp; Live Demo Guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M10 10h12L10 22h12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --muted: #64748B;
+      --teal: #0F766E;
+      --teal-soft: #F0FDFA;
+      --teal-tint: #CCFBF1;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --rose: #BE123C;
+      --rose-soft: #FFE4E6;
+      --emerald: #047857;
+      --emerald-soft: #D1FAE5;
+      --indigo: #3730A3;
+      --indigo-soft: #E0E7FF;
+      --radius: 12px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand strong { font-size: 15px; display: block; line-height: 1.15; }
+    .brand span { font-size: 11.5px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
+    .btn-primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: #115E59; border-color: #115E59; }
+    .lang-toggle {
+      display: inline-flex;
+      background: #F1F5F9;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0F766E 0%, #115E59 60%, #134E4A 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 32px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 720px;
+      color: rgba(255,255,255,0.9);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.88);
+    }
+    .hero-meta span {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.18);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .kpi-val { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+    .kpi.warn .kpi-val { color: var(--amber); }
+    .kpi.bad .kpi-val { color: var(--rose); }
+    .kpi.good .kpi-val { color: var(--teal); }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    section.card h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-lead {
+      margin: 0 0 18px;
+      color: var(--ink-2);
+      font-size: 13.5px;
+    }
+    .cost-note {
+      margin: -6px 0 16px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      font-size: 12.5px;
+    }
+
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 14px;
+      align-items: start;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FAFCFE;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-tint);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .step h3 { margin: 0 0 4px; font-size: 14.5px; }
+    .step p { margin: 0; font-size: 13px; color: var(--ink-2); }
+    .step-quote {
+      margin-top: 6px;
+      padding-left: 10px;
+      border-left: 2.5px solid var(--teal-tint);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .step-links { display: flex; flex-direction: column; gap: 6px; min-width: 165px; }
+    .step-links .btn { justify-content: center; font-size: 12px; padding: 6px 10px; white-space: nowrap; }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      background: #F8FAFC;
+      font-weight: 600;
+    }
+    .compare-table th.col-a { background: #EEF2FF; color: var(--indigo); width: 39%; }
+    .compare-table th.col-b { background: var(--teal-soft); color: var(--teal); width: 39%; }
+    .compare-table td.dim { font-weight: 600; color: var(--ink); white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    .right { text-align: right; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-bad { background: var(--rose-soft); color: var(--rose); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); }
+    .badge-ok { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-info { background: var(--indigo-soft); color: var(--indigo); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #FAFCFE;
+    }
+    .mini-card h3 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
+    .mini-card p, .mini-card li { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+    .mini-card ul { margin: 6px 0 0; padding-left: 17px; display: grid; gap: 5px; }
+    .mini-card.warn-box { background: #FFFBEB; border-color: #FDE68A; }
+    .mini-card.warn-box h3 { color: var(--amber); }
+    .mini-card.indigo-box { background: #F5F7FF; border-color: #C7D2FE; }
+    .mini-card.indigo-box h3 { color: var(--indigo); }
+
+    .hybrid-box {
+      margin-top: 14px;
+      border: 1px dashed #94A3B8;
+      background: #F8FAFC;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+    .hybrid-box strong { color: var(--ink); }
+
+    .cmd-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cmd-card {
+      border: 1px solid #C7D2FE;
+      background: #F5F7FF;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .cmd-card code {
+      display: inline-block;
+      background: #E0E7FF;
+      color: var(--indigo);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .cmd-card p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+
+    .q-list {
+      margin: 12px 0 0;
+      padding-left: 19px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .prompt-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 6px 8px 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--teal-tint);
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .prompt-chip:hover { background: var(--teal-tint); }
+    .decision-box {
+      border: 1px solid var(--teal-tint);
+      background: var(--teal-soft);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      color: #134E4A;
+    }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 5px;
+      color: #0F172A;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2, .cmd-grid { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 34px 1fr; }
+      .step-links { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 22px; }
+      .compare-table td.dim { white-space: normal; }
+    }
+    @media print {
+      body { background: #FFFFFF; font-size: 12px; }
+      .topbar, .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .hero { background: #0F766E !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .compare-table th.col-a { background: #EEF2FF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .compare-table th.col-b { background: #F0FDFA !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kpi, section.card, .step, .mini-card, .cmd-card, .hybrid-box { box-shadow: none; break-inside: avoid; }
+      .step-links a.btn { display: none; }
+      a { text-decoration: none; color: inherit; }
+    }
+  </style>
+</head>
+<body data-wt-ready="false">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/#overview" class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F766E"/>
+          <path d="M10 10h12L10 22h12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <strong>Z-Mart Demo · Walkthrough</strong>
+          <span data-i18n="subtitle">Client Proposal &amp; Live Demo Script</span>
+        </div>
+      </a>
+      <div class="top-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="btn" id="printBtn" data-i18n="btn_print">Print / Save PDF</button>
+        <a href="/#overview" class="btn btn-primary" data-i18n="btn_dashboard">Open Live Dashboard →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="hero-pill" data-i18n="hero_pill">POC · Synthetic Data · Read-Only · Zero Live Credentials</div>
+      <h1 data-i18n="hero_title">Convenience Store Manager Helper AI</h1>
+      <p data-i18n="hero_desc">One deterministic engine connecting KiotViet-style POS/inventory operations with MISA meInvoice-style XML supplier invoices — with two front doors you can choose from: Claude + MCP, or a custom web platform.</p>
+      <div class="hero-meta">
+        <span>Z-Mart Demo · Cầu Giấy · POC Branch</span>
+        <span id="metaWindow" class="num">01–21 Dec 2026 (21 days)</span>
+        <span id="metaOrders" class="num">1,143 orders · 40 SKUs · 11 POs · 10 XMLs</span>
+        <span>Python 3.12 stdlib · 8 MCP Tools</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi good">
+        <div class="kpi-label" data-i18n="kpi_rev">21-Day Revenue (incl. VAT)</div>
+        <div class="kpi-val num" id="kpiRev">—</div>
+        <div class="kpi-sub num" id="kpiRevSub">—</div>
+      </div>
+      <div class="kpi good">
+        <div class="kpi-label" data-i18n="kpi_margin">Gross Margin (excl. VAT)</div>
+        <div class="kpi-val num" id="kpiMargin">—</div>
+        <div class="kpi-sub num" id="kpiMarginSub">—</div>
+      </div>
+      <div class="kpi bad">
+        <div class="kpi-label" data-i18n="kpi_inv">Invoice Flags &amp; Overcharge</div>
+        <div class="kpi-val num" id="kpiFlags">—</div>
+        <div class="kpi-sub num" id="kpiFlagsSub">—</div>
+      </div>
+      <div class="kpi warn">
+        <div class="kpi-label" data-i18n="kpi_stock">Stockout Risks &amp; Shifts</div>
+        <div class="kpi-val num" id="kpiStock">—</div>
+        <div class="kpi-sub num" id="kpiStockSub">—</div>
+      </div>
+    </div>
+
+    <section class="card" id="compare">
+      <h2 data-i18n="cmp_title">One Engine, Two Front Doors: Claude + MCP vs. Custom Web Platform</h2>
+      <p class="sec-lead" data-i18n="cmp_lead">Both options reuse the exact same core backend (analytics.py, misa_xml_parser.py, pii_scrubber.py, and future KiotViet/MISA sync). Only the manager's interface changes.</p>
+      <div class="cost-note" data-i18n="cmp_cost_note">Shared baseline: live KiotViet Public API typically requires Gói Cao cấp (~490,000 VND/branch/mo), plus your chosen MISA meInvoice tier. Anthropic pricing below reflects published rates noted Dec 2026 — verify before contract sign-off.</div>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th data-i18n="cmp_th_dim">Dimension</th>
+              <th class="col-a" data-i18n="cmp_th_a">Option A · Claude + MCP (mcp_server.py)</th>
+              <th class="col-b" data-i18n="cmp_th_b">Option B · Custom Web Platform (static/ + API)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="dim" data-i18n="r1_d">Best fit for</td>
+              <td data-i18n="r1_a">Owner or ops-savvy manager on a laptop asking changing, one-off questions</td>
+              <td data-i18n="r1_b">Owners/managers wanting a simple Vietnamese portal with fixed daily checks &amp; zero prompting</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r2_d">Visuals &amp; workflows</td>
+              <td data-i18n="r2_a">Text, tables &amp; generated docs; weaker for sorting, XML diffs, or checkbox reorder forms</td>
+              <td data-i18n="r2_b">Purpose-built charts, filters, PO-vs-XML drawer, live reorder totals &amp; 1-click CSV export</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r3_d">Ad-hoc flexibility</td>
+              <td data-i18n="r3_a">Strong — handles follow-ups like drafting supplier Zalo messages without new code</td>
+              <td data-i18n="r3_b">More rigid — every new filter, column, or export usually requires a code change</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r4_d">Mobile access</td>
+              <td data-i18n="r4_a">Local stdio MCP runs in Claude Desktop &amp; Code only (not mobile). Mobile needs a hosted HTTPS MCP + OAuth 2.0</td>
+              <td data-i18n="r4_b">Works on any phone/tablet browser once hosted (verify POC mobile layout in DevTools first)</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r5_d">Monthly AI cost</td>
+              <td data-i18n="r5_a">Pro ~ $20/mo ($17 annual)/person; Team ~$25/seat/mo ($20 annual, 2–150 seats)</td>
+              <td data-i18n="r5_b">$0/mo for fixed screens; optional chat via API (e.g., Haiku 5.5 ~$0.10/$0.50 or Sonnet 5.6 ~$2/$10 per MTok)</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r6_d">Maintenance</td>
+              <td data-i18n="r6_a">Minimal for local stdio on one laptop; higher once hosted remotely</td>
+              <td data-i18n="r6_b">Higher ongoing load — hosting, auth/roles, HTTPS, backups, and UI updates</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r7_d">Privacy &amp; controls</td>
+              <td data-i18n="r7_a">Individual plans lack SSO/audit logs (opted-in chats up to 5 yrs). Team defaults to no training</td>
+              <td data-i18n="r7_b">Full control of access &amp; hosting; API keeps data off consumer plans (some covered models keep 30d logs)</td>
+            </tr>
+            <tr>
+              <td class="dim" data-i18n="r8_d">Time to v1</td>
+              <td data-i18n="r8_a">Faster — 3 slash commands (/brief, /audit, /reorder) run straight over MCP</td>
+              <td data-i18n="r8_b">Slower — frontend design, auth, responsive QA &amp; onboarding add scope</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px">
+        <div class="mini-card indigo-box">
+          <h3 data-i18n="pit_a_t">Where Option A (Claude + MCP) tends to stumble</h3>
+          <ul>
+            <li data-i18n="pit_a_1">Phone trap: local stdio MCP does not run on iOS/Android Claude without a hosted OAuth MCP server.</li>
+            <li data-i18n="pit_a_2">Blank-box paralysis: non-technical managers often stop prompting after week two without passive red-flag screens.</li>
+            <li data-i18n="pit_a_3">Caps &amp; shared logins: personal Pro caps and shared accounts weaken accountability.</li>
+          </ul>
+        </div>
+        <div class="mini-card warn-box">
+          <h3 data-i18n="pit_b_t">Where Option B (Web Platform) tends to stumble</h3>
+          <ul>
+            <li data-i18n="pit_b_1">Second-dashboard fatigue: KiotViet already shows sales/stock — only invest in gaps (PO-vs-XML audit, reorder drafts).</li>
+            <li data-i18n="pit_b_2">Maintenance creep: every small report tweak becomes developer work.</li>
+            <li data-i18n="pit_b_3">Chat illusion: POC web chat is a deterministic keyword router, not an LLM.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hybrid-box">
+        <strong data-i18n="hyb_t">Back-Pocket Hybrid Option:</strong>
+        <span data-i18n="hyb_d"> Run the scheduled Python engine headlessly, push Morning Brief &amp; critical mismatches directly to Zalo / Telegram / email, and keep only 2 narrow web screens (PO ↔ XML Audit + Draft Reorder CSV). Layer Claude + MCP on top later if needed.</span>
+      </div>
+
+      <div class="cmd-grid">
+        <div class="cmd-card">
+          <code>/brief</code>
+          <p data-i18n="cmd_brief">Option A command: calls sales, shifts, stock &amp; reconciliation tools to print a 15-line morning brief (EN/VI).</p>
+        </div>
+        <div class="cmd-card">
+          <code>/audit</code>
+          <p data-i18n="cmd_audit">Option A command: inspects flagged PO ↔ MISA XML mismatches and drafts supplier Zalo/email replies for review.</p>
+        </div>
+        <div class="cmd-card">
+          <code>/reorder</code>
+          <p data-i18n="cmd_reorder">Option A command: builds a carton-rounded, supplier-grouped draft reorder check + dead-stock cash warning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec_demo_title">Recommended Live Pitch Flow (~10 Minutes)</h2>
+      <p class="sec-lead" data-i18n="sec_demo_lead">Show Option B visually first (3–5 min) so buyers grasp the payoff, then switch to Option A in Claude Code (3 min), and close on the comparison table + 3 deciding questions.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3 data-i18n="s1_title">Morning Brief &amp; Bilingual Toggle (1 min)</h3>
+            <p data-i18n="s1_desc">Walk through the 5 KPI cards, hover over the 14-day Revenue vs. Gross Profit chart, glance at Priority Alerts, and flip EN ↔ VI in the header.</p>
+            <div class="step-quote" data-i18n="s1_quote">“In 30 seconds before opening, you spot sales dips, drawer mismatches, tax rejects, and supplier overcharges in one view.”</div>
+          </div>
+          <div class="step-links">
+            <a class="btn btn-primary" href="/#overview" data-i18n="s1_btn1">Open Overview (EN)</a>
+            <a class="btn" href="/#overview?lang=vi" data-i18n="s1_btn2">Open Overview (VI)</a>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3 data-i18n="s2_title">Sales, VAT Split &amp; Shift Cash Control (1 min)</h3>
+            <p data-i18n="s2_desc">Switch between 7d / 14d / 21d, review the 0% / 8% / 10% VAT split, then filter Shift Cashflow (Sổ quỹ) to Variances Only to highlight the −185,000 ₫ shortage and +45,000 ₫ overage.</p>
+            <div class="step-quote" data-i18n="s2_quote">“Cashier names and phone numbers stay masked (staff_04, staff_60) before data leaves the store database.”</div>
+          </div>
+          <div class="step-links">
+            <a class="btn" href="/#sales?days=21" data-i18n="s2_btn1">Open Sales &amp; Shifts</a>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3 data-i18n="s3_title">Stockout Risk &amp; Draft Reorder Sheet (1 min)</h3>
+            <p data-i18n="s3_desc">Filter to Stockout Risk (6 fast movers ≤5 days cover) and Dead Stock (5 slow movers tying up &gt;2.1M ₫). Edit pack quantities in the supplier-grouped Draft Reorder Sheet and click Export Draft CSV.</p>
+            <div class="step-quote" data-i18n="s3_quote">“Quantities round to full supplier cartons automatically and remain strictly drafts requiring owner approval.”</div>
+          </div>
+          <div class="step-links">
+            <a class="btn" href="/#inventory" data-i18n="s3_btn1">Open Inventory &amp; Reorder</a>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div>
+            <h3 data-i18n="s4_title">3-Way Supplier Invoice Audit: PO ↔ MISA XML (1 min)</h3>
+            <p data-i18n="s4_desc">Open flagged rows side-by-side: Coca-Cola +11.5% price spike (PO-2026-003), Hảo Hảo 8 vs 10 cartons billed (PO-2026-005), Vinamilk carton↔pack raw XML (PO-2026-007), tax-risk supplier (PO-2026-008), and missing XML (PO-2026-009). Also show output e-invoice rejects (HĐ từ MTT).</p>
+            <div class="step-quote" data-i18n="s4_quote">“Every number comes from structured XML parsing and SQL — not LLM guesswork.”</div>
+          </div>
+          <div class="step-links">
+            <a class="btn" href="/#invoices?open=PO-2026-003" data-i18n="s4_btn1">Price Spike (PO-003)</a>
+            <a class="btn" href="/#invoices?open=PO-2026-005" data-i18n="s4_btn2">Qty Mismatch (PO-005)</a>
+            <a class="btn" href="/#invoices?open=PO-2026-007&tab=xml" data-i18n="s4_btn3">Unit XML (PO-007)</a>
+            <a class="btn" href="/#invoices?open=PO-2026-009" data-i18n="s4_btn4">Missing XML (PO-009)</a>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div>
+            <h3 data-i18n="s5_title">Plain-Language Chat, Claude MCP &amp; Live Follow-Up (3 min)</h3>
+            <p data-i18n="s5_desc">Show the browser Tool Call Trace, open MCP Setup, then switch to Claude Code inside D:\CODE\store-manager-poc and run /brief or ask it to draft a polite Vietnamese Zalo message about PO-2026-003.</p>
+            <div class="step-quote" data-i18n="s5_quote">“Browser chat runs offline via deterministic routing; connecting mcp_server.py plugs real Claude into the exact same 8 tools.”</div>
+          </div>
+          <div class="step-links">
+            <a class="btn" href="/#chat?prompt=Any+supplier+overcharging+us%3F" data-i18n="s5_btn1">Run Overcharge Query</a>
+            <a class="btn" href="/#overview?mcp=1" data-i18n="s5_btn2">Open MCP Setup</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec_po_title">Flagged Purchase Orders (Live from API)</h2>
+      <p class="sec-lead" data-i18n="sec_po_lead">6 of 11 purchase orders reconciled cleanly. The 5 exceptions below are loaded live from /api/invoices.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PO / Invoice</th>
+              <th data-i18n="th_status">Status</th>
+              <th data-i18n="th_supplier">Supplier</th>
+              <th data-i18n="th_summary">What Happened</th>
+              <th class="right" data-i18n="th_impact">Impact (VND)</th>
+              <th class="no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="poTableBody">
+            <tr><td colspan="6" style="color:var(--muted)">Loading live reconciliation data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec_prompts_title">Quick Demo Prompts (Click to Run Live)</h2>
+      <p class="sec-lead" data-i18n="sec_prompts_lead">Test English or Vietnamese (with or without diacritics).</p>
+      <div id="promptChips"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="sec_guard_title">Safety, Privacy &amp; Honest POC Framing</h2>
+      <div class="grid-3">
+        <div class="mini-card">
+          <h3 data-i18n="g1_t">Deterministic Math Only</h3>
+          <p data-i18n="g1_d">Revenue, VAT splits, gross margins, cash variances, and invoice deltas are computed in SQL/Python inside analytics.py — not guessed by an LLM.</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="g2_t">Read-Only &amp; Human Approval</h3>
+          <p data-i18n="g2_d">Reorder sheets export as drafts only. No autonomous edits to inventory, supplier orders, or tax-invoice signing (USB token stays manual).</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="g3_t">PII Scrubbing (Law 91/2025)</h3>
+          <p data-i18n="g3_d">pii_scrubber.py masks customer and staff identifiers (cust_XXXX, staff_XX). Automated tests checked 100+ raw DB values with 0 leaks.</p>
+        </div>
+      </div>
+      <div style="margin-top:14px" class="grid-2">
+        <div class="mini-card">
+          <h3 data-i18n="lim_t">What This POC Proves</h3>
+          <p data-i18n="lim_d">End-to-end UX, concept-decoupled data model, deterministic VND/VAT reconciliation, XML parsing, PII masking, and working MCP stdio plug-in to Claude Code/Desktop.</p>
+        </div>
+        <div class="mini-card">
+          <h3 data-i18n="next_t">Next Phase After Store Launch</h3>
+          <p data-i18n="next_d">Swap the SQLite seed for live sync: KiotViet API (Gói Cao cấp ~490,000 VND/branch/mo + owner SMS OTP), MISA Developer Portal (MEINVOICE/MEINVOICEBOT Sandbox + XML), and commercial Anthropic API hosted with in-Vietnam PII scrubbing.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="decision-box">
+      <strong data-i18n="dec_t">3 Deciding Questions to Close the Meeting:</strong>
+      <ol class="q-list">
+        <li data-i18n="q1">Who checks this daily — just the owner on a laptop, or store managers mostly on phones?</li>
+        <li data-i18n="q2">Do you want fixed buttons/tables everyone follows the same way, or an assistant that can investigate odd issues and draft supplier replies?</li>
+        <li data-i18n="q3">Is a recurring per-seat subscription + English-heavy AI UI workable, or does everything need to stay strictly Vietnamese with low fixed monthly cost?</li>
+      </ol>
+    </div>
+
+    <div class="footer">
+      Z-Mart Demo · Local POC Server <code>http://127.0.0.1:8795</code> · Markdown version: <code>WALKTHROUGH.md</code> · MCP Server: <code>mcp_server.py</code> (8 tools, <code>zmart-poc</code> registered under <code>store-manager-poc</code>)
+    </div>
+  </main>
+
+  <script>
+    const I18N = {
+      en: {
+        subtitle: "Client Proposal & Live Demo Script",
+        btn_print: "Print / Save PDF",
+        btn_dashboard: "Open Live Dashboard →",
+        hero_pill: "POC · Synthetic Data · Read-Only · Zero Live Credentials",
+        hero_title: "Convenience Store Manager Helper AI",
+        hero_desc: "One deterministic engine connecting KiotViet-style POS/inventory operations with MISA meInvoice-style XML supplier invoices — with two front doors you can choose from: Claude + MCP, or a custom web platform.",
+        kpi_rev: "21-Day Revenue (incl. VAT)",
+        kpi_margin: "Gross Margin (excl. VAT)",
+        kpi_inv: "Invoice Flags & Overcharge",
+        kpi_stock: "Stockout Risks & Shifts",
+        cmp_title: "One Engine, Two Front Doors: Claude + MCP vs. Custom Web Platform",
+        cmp_lead: "Both options reuse the exact same core backend (analytics.py, misa_xml_parser.py, pii_scrubber.py, and future KiotViet/MISA sync). Only the manager's interface changes.",
+        cmp_cost_note: "Shared baseline: live KiotViet Public API typically requires Gói Cao cấp (~490,000 VND/branch/mo), plus your chosen MISA meInvoice tier. Anthropic pricing below reflects published rates noted Dec 2026 — verify before contract sign-off.",
+        cmp_th_dim: "Dimension",
+        cmp_th_a: "Option A · Claude + MCP (mcp_server.py)",
+        cmp_th_b: "Option B · Custom Web Platform (static/ + API)",
+        r1_d: "Best fit for",
+        r1_a: "Owner or ops-savvy manager on a laptop asking changing, one-off questions",
+        r1_b: "Owners/managers wanting a simple Vietnamese portal with fixed daily checks & zero prompting",
+        r2_d: "Visuals & workflows",
+        r2_a: "Text, tables & generated docs; weaker for sorting, XML diffs, or checkbox reorder forms",
+        r2_b: "Purpose-built charts, filters, PO-vs-XML drawer, live reorder totals & 1-click CSV export",
+        r3_d: "Ad-hoc flexibility",
+        r3_a: "Strong — handles follow-ups like drafting supplier Zalo messages without new code",
+        r3_b: "More rigid — every new filter, column, or export usually requires a code change",
+        r4_d: "Mobile access",
+        r4_a: "Local stdio MCP runs in Claude Desktop & Code only (not mobile). Mobile needs a hosted HTTPS MCP + OAuth 2.0",
+        r4_b: "Works on any phone/tablet browser once hosted (verify POC mobile layout in DevTools first)",
+        r5_d: "Monthly AI cost",
+        r5_a: "Pro ~$20/mo ($17 annual)/person; Team ~$25/seat/mo ($20 annual, 2–150 seats)",
+        r5_b: "$0/mo for fixed screens; optional chat via API (e.g., Haiku 5.5 ~$0.10/$0.50 or Sonnet 5.6 ~$2/$10 per MTok)",
+        r6_d: "Maintenance",
+        r6_a: "Minimal for local stdio on one laptop; higher once hosted remotely",
+        r6_b: "Higher ongoing load — hosting, auth/roles, HTTPS, backups, and UI updates",
+        r7_d: "Privacy & controls",
+        r7_a: "Individual plans lack SSO/audit logs (opted-in chats up to 5 yrs). Team defaults to no training",
+        r7_b: "Full control of access & hosting; API keeps data off consumer plans (some covered models keep 30d logs)",
+        r8_d: "Time to v1",
+        r8_a: "Faster — 3 slash commands (/brief, /audit, /reorder) run straight over MCP",
+        r8_b: "Slower — frontend design, auth, responsive QA & onboarding add scope",
+        pit_a_t: "Where Option A (Claude + MCP) tends to stumble",
+        pit_a_1: "Phone trap: local stdio MCP does not run on iOS/Android Claude without a hosted OAuth MCP server.",
+        pit_a_2: "Blank-box paralysis: non-technical managers often stop prompting after week two without passive red-flag screens.",
+        pit_a_3: "Caps & shared logins: personal Pro caps and shared accounts weaken accountability.",
+        pit_b_t: "Where Option B (Web Platform) tends to stumble",
+        pit_b_1: "Second-dashboard fatigue: KiotViet already shows sales/stock — only invest in gaps (PO-vs-XML audit, reorder drafts).",
+        pit_b_2: "Maintenance creep: every small report tweak becomes developer work.",
+        pit_b_3: "Chat illusion: POC web chat is a deterministic keyword router, not an LLM.",
+        hyb_t: "Back-Pocket Hybrid Option:",
+        hyb_d: " Run the scheduled Python engine headlessly, push Morning Brief & critical mismatches directly to Zalo / Telegram / email, and keep only 2 narrow web screens (PO ↔ XML Audit + Draft Reorder CSV). Layer Claude + MCP on top later if needed.",
+        cmd_brief: "Option A command: calls sales, shifts, stock & reconciliation tools to print a 15-line morning brief (EN/VI).",
+        cmd_audit: "Option A command: inspects flagged PO ↔ MISA XML mismatches and drafts supplier Zalo/email replies for review.",
+        cmd_reorder: "Option A command: builds a carton-rounded, supplier-grouped draft reorder check + dead-stock cash warning.",
+        sec_demo_title: "Recommended Live Pitch Flow (~10 Minutes)",
+        sec_demo_lead: "Show Option B visually first (3–5 min) so buyers grasp the payoff, then switch to Option A in Claude Code (3 min), and close on the comparison table + 3 deciding questions.",
+        s1_title: "Morning Brief & Bilingual Toggle (1 min)",
+        s1_desc: "Walk through the 5 KPI cards, hover over the 14-day Revenue vs. Gross Profit chart, glance at Priority Alerts, and flip EN ↔ VI in the header.",
+        s1_quote: "“In 30 seconds before opening, you spot sales dips, drawer mismatches, tax rejects, and supplier overcharges in one view.”",
+        s1_btn1: "Open Overview (EN)",
+        s1_btn2: "Open Overview (VI)",
+        s2_title: "Sales, VAT Split & Shift Cash Control (1 min)",
+        s2_desc: "Switch between 7d / 14d / 21d, review the 0% / 8% / 10% VAT split, then filter Shift Cashflow (Sổ quỹ) to Variances Only to highlight the −185,000 ₫ shortage and +45,000 ₫ overage.",
+        s2_quote: "“Cashier names and phone numbers stay masked (staff_04, staff_60) before data leaves the store database.”",
+        s2_btn1: "Open Sales & Shifts",
+        s3_title: "Stockout Risk & Draft Reorder Sheet (1 min)",
+        s3_desc: "Filter to Stockout Risk (6 fast movers ≤5 days cover) and Dead Stock (5 slow movers tying up >2.1M ₫). Edit pack quantities in the supplier-grouped Draft Reorder Sheet and click Export Draft CSV.",
+        s3_quote: "“Quantities round to full supplier cartons automatically and remain strictly drafts requiring owner approval.”",
+        s3_btn1: "Open Inventory & Reorder",
+        s4_title: "3-Way Supplier Invoice Audit: PO ↔ MISA XML (1 min)",
+        s4_desc: "Open flagged rows side-by-side: Coca-Cola +11.5% price spike (PO-2026-003), Hảo Hảo 8 vs 10 cartons billed (PO-2026-005), Vinamilk carton↔pack raw XML (PO-2026-007), tax-risk supplier (PO-2026-008), and missing XML (PO-2026-009). Also show output e-invoice rejects (HĐ từ MTT).",
+        s4_quote: "“Every number comes from structured XML parsing and SQL — not LLM guesswork.”",
+        s4_btn1: "Price Spike (PO-003)",
+        s4_btn2: "Qty Mismatch (PO-005)",
+        s4_btn3: "Unit XML (PO-007)",
+        s4_btn4: "Missing XML (PO-009)",
+        s5_title: "Plain-Language Chat, Claude MCP & Live Follow-Up (3 min)",
+        s5_desc: "Show the browser Tool Call Trace, open MCP Setup, then switch to Claude Code inside D:\\CODE\\store-manager-poc and run /brief or ask it to draft a polite Vietnamese Zalo message about PO-2026-003.",
+        s5_quote: "“Browser chat runs offline via deterministic routing; connecting mcp_server.py plugs real Claude into the exact same 8 tools.”",
+        s5_btn1: "Run Overcharge Query",
+        s5_btn2: "Open MCP Setup",
+        sec_po_title: "Flagged Purchase Orders (Live from API)",
+        sec_po_lead: "6 of 11 purchase orders reconciled cleanly. The 5 exceptions below are loaded live from /api/invoices.",
+        th_status: "Status",
+        th_supplier: "Supplier",
+        th_summary: "What Happened",
+        th_impact: "Impact (VND)",
+        sec_prompts_title: "Quick Demo Prompts (Click to Run Live)",
+        sec_prompts_lead: "Test English or Vietnamese (with or without diacritics).",
+        sec_guard_title: "Safety, Privacy & Honest POC Framing",
+        g1_t: "Deterministic Math Only",
+        g1_d: "Revenue, VAT splits, gross margins, cash variances, and invoice deltas are computed in SQL/Python inside analytics.py — not guessed by an LLM.",
+        g2_t: "Read-Only & Human Approval",
+        g2_d: "Reorder sheets export as drafts only. No autonomous edits to inventory, supplier orders, or tax-invoice signing (USB token stays manual).",
+        g3_t: "PII Scrubbing (Law 91/2025)",
+        g3_d: "pii_scrubber.py masks customer and staff identifiers (cust_XXXX, staff_XX). Automated tests checked 100+ raw DB values with 0 leaks.",
+        lim_t: "What This POC Proves",
+        lim_d: "End-to-end UX, concept-decoupled data model, deterministic VND/VAT reconciliation, XML parsing, PII masking, and working MCP stdio plug-in to Claude Code/Desktop.",
+        next_t: "Next Phase After Store Launch",
+        next_d: "Swap the SQLite seed for live sync: KiotViet API (Gói Cao cấp ~490,000 VND/branch/mo + owner SMS OTP), MISA Developer Portal (MEINVOICE/MEINVOICEBOT Sandbox + XML), and commercial Anthropic API hosted with in-Vietnam PII scrubbing.",
+        dec_t: "3 Deciding Questions to Close the Meeting:",
+        q1: "Who checks this daily — just the owner on a laptop, or store managers mostly on phones?",
+        q2: "Do you want fixed buttons/tables everyone follows the same way, or an assistant that can investigate odd issues and draft supplier replies?",
+        q3: "Is a recurring per-seat subscription + English-heavy AI UI workable, or does everything need to stay strictly Vietnamese with low fixed monthly cost?"
+      },
+      vi: {
+        subtitle: "Đề xuất POC & Kịch bản Demo Trực tiếp",
+        btn_print: "In / Lưu PDF",
+        btn_dashboard: "Mở Dashboard Trực tiếp →",
+        hero_pill: "POC · Dữ liệu giả lập · Chỉ đọc · Không cần API thật",
+        hero_title: "Trợ lý AI Quản lý Cửa hàng Tiện lợi",
+        hero_desc: "Một bộ máy tính toán tất định duy nhất nối dữ liệu bán hàng/tồn kho kiểu KiotViet với hóa đơn XML nhà cung cấp kiểu MISA meInvoice — cùng 2 giao diện để lựa chọn: Claude + MCP hoặc Web Platform riêng.",
+        kpi_rev: "Doanh thu 21 ngày (gồm VAT)",
+        kpi_margin: "Biên lợi nhuận gộp (chưa VAT)",
+        kpi_inv: "Hóa đơn cảnh báo & lệch giá",
+        kpi_stock: "Sắp hết hàng & Lệch ca",
+        cmp_title: "Một lõi dữ liệu, Hai cửa vào: Claude + MCP vs. Web Platform riêng",
+        cmp_lead: "Cả hai phương án dùng chung lõi xử lý (analytics.py, misa_xml_parser.py, pii_scrubber.py và đồng bộ KiotViet/MISA sau này). Khác biệt duy nhất là cách quản lý tương tác.",
+        cmp_cost_note: "Chi phí nền chung: KiotViet Public API thường yêu cầu Gói Cao cấp (~490.000 đ/chi nhánh/tháng), cộng gói MISA meInvoice của quán. Giá Anthropic bên dưới theo bảng giá tham khảo tháng 12/2026 — cần kiểm tra lại trước khi chốt hợp đồng.",
+        cmp_th_dim: "Tiêu chí",
+        cmp_th_a: "Phương án A · Claude + MCP (mcp_server.py)",
+        cmp_th_b: "Phương án B · Web Platform riêng (static/ + API)",
+        r1_d: "Phù hợp nhất với",
+        r1_a: "Chủ/quản lý quen dùng laptop, hay đặt câu hỏi phát sinh khác nhau mỗi ngày",
+        r1_b: "Chủ/quản lý muốn màn hình tiếng Việt cố định, kiểm tra nhanh, không cần gõ câu lệnh",
+        r2_d: "Trực quan & thao tác",
+        r2_a: "Mạnh về văn bản, bảng gọn; yếu hơn khi cần lọc, so sánh XML song song hay tick chọn đặt hàng",
+        r2_b: "Có biểu đồ, bộ lọc, ngăn kéo PO ↔ XML, bảng nháp tự cộng tiền & nút xuất CSV 1 chạm",
+        r3_d: "Độ linh hoạt phát sinh",
+        r3_a: "Rất cao — xử lý câu hỏi mở (vd: soạn tin Zalo hỏi nhà cung cấp) không cần sửa code",
+        r3_b: "Cố định hơn — thêm cột, bộ lọc hay báo cáo mới thường cần lập trình viên cập nhật",
+        r4_d: "Dùng trên điện thoại",
+        r4_a: "MCP stdio cục bộ chỉ chạy trên Claude Desktop & Code (không có trên app mobile). Muốn dùng mobile cần host HTTPS MCP + OAuth 2.0",
+        r4_b: "Mở được trên mọi trình duyệt điện thoại khi đã host (cần kiểm tra lại giao diện mobile thực tế trước khi go-live)",
+        r5_d: "Chi phí AI hàng tháng",
+        r5_a: "Pro ~$20/tháng ($17 theo năm)/người; Team ~$25/người/tháng ($20 theo năm, 2–150 tài khoản)",
+        r5_b: "$0/tháng cho màn hình cố định; chat tùy chọn tính theo token API (vd: Haiku 5.5 ~$0.10/$0.50 hoặc Sonnet 5.6 ~$2/$10 mỗi MTok)",
+        r6_d: "Bảo trì & vận hành",
+        r6_a: "Gọn nhẹ nếu chạy cục bộ trên 1 laptop; tăng lên nếu triển khai server từ xa",
+        r6_b: "Cao hơn — cần lo hosting, đăng nhập/phân quyền, HTTPS, sao lưu và sửa lỗi giao diện",
+        r7_d: "Bảo mật & phân quyền",
+        r7_a: "Gói cá nhân thiếu SSO/audit log (chat bật lưu huấn luyện có thể giữ tới 5 năm). Gói Team mặc định không huấn luyện",
+        r7_b: "Chủ động hoàn toàn nơi lưu trữ & quyền truy cập; API tách khỏi gói chat cá nhân (một số model mới giữ log tối thiểu 30 ngày)",
+        r8_d: "Thời gian ra bản v1",
+        r8_a: "Nhanh hơn — chỉ cần 3 lệnh (/brief, /audit, /reorder) chạy thẳng trên MCP",
+        r8_b: "Chậm hơn — phát sinh thêm thiết kế frontend, phân quyền, kiểm thử đa thiết bị",
+        pit_a_t: "Điểm yếu thực tế của Phương án A (Claude + MCP)",
+        pit_a_1: "Bẫy điện thoại: MCP stdio cục bộ không chạy trên app Claude iOS/Android nếu chưa dựng remote OAuth MCP.",
+        pit_a_2: "Ngại khung chat trống: quản lý không chuyên dễ bỏ quên sau 2 tuần nếu thiếu bảng cảnh báo tự hiện.",
+        pit_a_3: "Giới hạn lượt dùng & dùng chung tài khoản cá nhân làm giảm tính minh bạch.",
+        pit_b_t: "Điểm yếu thực tế của Phương án B (Web Platform)",
+        pit_b_1: "Mệt mỏi vì thêm 1 dashboard nữa: KiotViet đã có báo cáo bán hàng — chỉ nên tập trung vào khoảng trống (đối soát PO ↔ XML, nháp đặt hàng).",
+        pit_b_2: "Tốn công bảo trì khi liên tục phát sinh yêu cầu chỉnh cột, xuất file.",
+        pit_b_3: "Lưu ý chat trên POC web hiện là bộ định tuyến từ khóa tất định, chưa phải LLM thật.",
+        hyb_t: "Phương án Lai (dự phòng gọn nhẹ):",
+        hyb_d: " Chạy nền Python theo lịch, đẩy Báo cáo Sáng & lỗi nghiêm trọng thẳng về Zalo / Telegram / email, và chỉ giữ 2 trang web hẹp (Đối soát PO ↔ XML + Nháp đặt hàng CSV). Cần thì cắm Claude + MCP lên trên sau.",
+        cmd_brief: "Lệnh Phương án A: gọi công cụ doanh thu, ca, tồn kho & đối soát để xuất báo cáo sáng ~15 dòng (EN/VI).",
+        cmd_audit: "Lệnh Phương án A: kiểm tra chi tiết PO ↔ MISA XML lệch và soạn sẵn tin Zalo/email chờ chủ duyệt gửi.",
+        cmd_reorder: "Lệnh Phương án A: lập nháp đặt hàng làm tròn theo thùng theo nhà cung cấp kèm cảnh báo hàng tồn chậm.",
+        sec_demo_title: "Lộ trình Pitch Trực tiếp Đề xuất (~10 Phút)",
+        sec_demo_lead: "Mở Phương án B trực quan trước (3–5 phút) để khách thấy lợi ích rõ ràng, sau đó chuyển sang Phương án A trên Claude Code (3 phút), rồi chốt bằng bảng so sánh + 3 câu hỏi quyết định.",
+        s1_title: "Báo cáo Sáng & Đổi ngôn ngữ EN/VI (1 phút)",
+        s1_desc: "Xem 5 thẻ KPI chính, rê chuột trên biểu đồ doanh thu/lợi nhuận 14 ngày, xem cảnh báo ưu tiên và thử nút chuyển EN ↔ VI trên thanh tiêu đề.",
+        s1_quote: "“Chỉ 30 giây đầu ngày là thấy ngay doanh thu hụt, ca lệch két, hóa đơn lỗi và nhà cung cấp tính dư.”",
+        s1_btn1: "Mở Tổng quan (EN)",
+        s1_btn2: "Mở Tổng quan (VI)",
+        s2_title: "Doanh thu, Tách VAT & Sổ quỹ theo ca (1 phút)",
+        s2_desc: "Chuyển khung 7/14/21 ngày, kiểm tra bảng VAT 0%/8%/10%, rồi lọc Sổ quỹ theo ca có chênh lệch (−185.000 ₫ và +45.000 ₫).",
+        s2_quote: "“Tên và số điện thoại nhân viên đều được ẩn danh (staff_04, staff_60) trước khi rời khỏi cơ sở dữ liệu.”",
+        s2_btn1: "Mở Doanh thu & Ca",
+        s3_title: "Cảnh báo hết hàng & Nháp đặt hàng (1 phút)",
+        s3_desc: "Lọc 6 mã sắp hết hàng (≤5 ngày bán) và 5 mã tồn chậm (đọng hơn 2,1 triệu ₫). Thử chỉnh số thùng ở bảng nháp đặt hàng và bấm Xuất CSV.",
+        s3_quote: "“Tự làm tròn theo quy cách thùng và chỉ dừng ở bản nháp chờ chủ cửa hàng duyệt.”",
+        s3_btn1: "Mở Tồn kho & Đặt hàng",
+        s4_title: "Đối soát 3 chiều PO ↔ MISA XML (1 phút)",
+        s4_desc: "Mở song song các đơn cảnh báo: Coca-Cola tăng giá +11,5% (PO-2026-003), Hảo Hảo nhận 8 tính 10 thùng (PO-2026-005), Vinamilk lệch đơn vị thùng/lốc trên XML (PO-2026-007), nhà cung cấp rủi ro thuế (PO-2026-008) và thiếu XML (PO-2026-009).",
+        s4_quote: "“Mọi con số đều tính bằng SQL & parser XML — không để AI đoán phép cộng.”",
+        s4_btn1: "Lệch giá (PO-003)",
+        s4_btn2: "Lệch SL (PO-005)",
+        s4_btn3: "XML đơn vị (PO-007)",
+        s4_btn4: "Thiếu XML (PO-009)",
+        s5_title: "Chat Quản lý, Claude MCP & Xử lý tình huống (3 phút)",
+        s5_desc: "Xem Tool Call Trace trên web, mở MCP Setup, sau đó chuyển sang Claude Code trong D:\\CODE\\store-manager-poc để chạy /brief hoặc nhờ soạn tin Zalo hỏi nhà cung cấp Coca-Cola về PO-2026-003.",
+        s5_quote: "“Chat trên web chạy offline miễn phí; cắm mcp_server.py sẽ nối thẳng Claude thật vào đúng 8 công cụ đó.”",
+        s5_btn1: "Chạy thử đối soát giá",
+        s5_btn2: "Mở MCP Setup",
+        sec_po_title: "Các Đơn mua hàng Cảnh báo (Lấy trực tiếp từ API)",
+        sec_po_lead: "6/11 đơn khớp hoàn toàn. 5 đơn ngoại lệ dưới đây được nạp trực tiếp từ /api/invoices.",
+        th_status: "Trạng thái",
+        th_supplier: "Nhà cung cấp",
+        th_summary: "Chi tiết chênh lệch",
+        th_impact: "Ảnh hưởng (VND)",
+        sec_prompts_title: "Câu hỏi mẫu chạy thử ngay",
+        sec_prompts_lead: "Hỗ trợ tiếng Anh và tiếng Việt (có dấu hoặc không dấu).",
+        sec_guard_title: "An toàn, Bảo mật & Giới hạn POC",
+        g1_t: "Tính toán tất định (SQL/Python)",
+        g1_d: "Doanh thu, thuế VAT, biên lợi nhuận và lệch hóa đơn đều do analytics.py tính toán chính xác, không để LLM tự cộng.",
+        g2_t: "Chỉ đọc & Chủ duyệt thủ công",
+        g2_d: "Bản đặt hàng CSV chỉ là bản nháp. Không tự sửa tồn kho, không tự ký phát hành hóa đơn thuế (USB Token giữ thủ công).",
+        g3_t: "Ẩn danh dữ liệu (Luật 91/2025)",
+        g3_d: "pii_scrubber.py che mã khách và nhân viên (cust_XXXX, staff_XX). Kiểm thử tự động ghi nhận 0 rò rỉ trên hơn 100 giá trị thật.",
+        lim_t: "POC này chứng minh điều gì",
+        lim_d: "Trải nghiệm vận hành đầu-cuối, mô hình dữ liệu tách rời nhà cung cấp, đối soát VND/VAT chuẩn xác, đọc XML và cắm MCP thật vào Claude.",
+        next_t: "Giai đoạn tiếp theo khi mở quán",
+        next_d: "Thay dữ liệu mẫu bằng đồng bộ thật: API KiotViet (Gói Cao cấp ~490.000 đ/chi nhánh/tháng + OTP SMS), cổng MISA Developer (MEINVOICE/MEINVOICEBOT Sandbox + XML), và Anthropic Commercial API kèm lọc PII tại Việt Nam.",
+        dec_t: "3 Câu hỏi chốt hướng triển khai sau buổi Demo:",
+        q1: "Ai là người xem hàng ngày — chủ quán ngồi laptop hay quản lý chủ yếu xem trên điện thoại?",
+        q2: "Cửa hàng thích nút bấm/bảng biểu cố định dễ theo dõi, hay cần trợ lý điều tra ngoại lệ và soạn phản hồi nhà cung cấp?",
+        q3: "Có thoải mái với chi phí thuê bao theo người dùng & giao diện AI thiên tiếng Anh không, hay cần thuần tiếng Việt và chi phí cố định thấp?"
+      }
+    };
+
+    const PROMPTS = {
+      en: [
+        "Give me the morning briefing",
+        "How did sales and margin do yesterday?",
+        "Any supplier price spikes or overcharges?",
+        "Show rejected or pending output e-invoices",
+        "Which items are low on stock? Draft a reorder",
+        "Any cash drawer variance by shift?",
+        "Look up Coca-Cola",
+        "Explain PO-2026-005"
+      ],
+      vi: [
+        "Tổng hợp nhanh sáng nay",
+        "Doanh thu hôm qua thế nào",
+        "đối soát lệch giá",
+        "hóa đơn đầu ra bị từ chối",
+        "hàng sắp hết, đặt hàng giúp",
+        "ca nào lệch két tiền",
+        "thieu hoa don",
+        "tích hợp kiotviet"
+      ]
+    };
+
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const vnd = n => (Number(n || 0)).toLocaleString("en-US") + " ₫";
+
+    let currentLang = new URLSearchParams(location.search).get("lang") === "vi" ? "vi" : "en";
+
+    function applyLang(lang) {
+      currentLang = lang === "vi" ? "vi" : "en";
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll(".lang-toggle button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === currentLang);
+      });
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      const host = document.getElementById("promptChips");
+      host.innerHTML = PROMPTS[currentLang]
+        .map(p => `<a class="prompt-chip" href="/#chat?lang=${currentLang}&prompt=${encodeURIComponent(p)}">↗ ${esc(p)}</a>`)
+        .join("");
+    }
+
+    function badgeFor(status, sev) {
+      const cls = sev === "critical" ? "badge-bad" : (status === "TAX_RISK" ? "badge-info" : "badge-warn");
+      return `<span class="badge ${cls}">${esc(status)}</span>`;
+    }
+
+    async function hydrate() {
+      applyLang(currentLang);
+      try {
+        const [ov, inv, sh, st] = await Promise.all([
+          fetch("/api/overview").then(r => r.json()),
+          fetch("/api/invoices").then(r => r.json()),
+          fetch("/api/shifts").then(r => r.json()),
+          fetch("/api/inventory").then(r => r.json()),
+        ]);
+        const kpiMap = Object.fromEntries((ov.kpis || []).map(k => [k.id, k]));
+        const rs = inv.data.summary;
+        const ss = st.data.summary;
+        const ssShift = sh.data.summary;
+        const out = inv.data.output_einvoices;
+
+        document.getElementById("metaWindow").textContent = `${ov.store.data_start} → ${ov.store.data_end} (21 days)`;
+        document.getElementById("metaOrders").textContent = `${out.total.toLocaleString("en-US")} orders · ${ss.total_skus} SKUs · ${rs.po_count} POs · ${rs.xml_count} XMLs`;
+
+        document.getElementById("kpiRev").textContent = kpiMap.revenue?.display || "—";
+        document.getElementById("kpiRevSub").textContent = `Yesterday: ${kpiMap.yesterday?.display || "—"} (${kpiMap.yesterday?.delta_pct ?? 0}% WoW)`;
+
+        document.getElementById("kpiMargin").textContent = kpiMap.gross_margin?.display || "—";
+        document.getElementById("kpiMarginSub").textContent = `Output e-invoices: ${out.accepted_rate_pct}% accepted`;
+
+        document.getElementById("kpiFlags").textContent = `${rs.flagged}/${rs.po_count}`;
+        document.getElementById("kpiFlagsSub").textContent = `${vnd(rs.overcharge_incl_vat)} overcharge · ${vnd((rs.unclaimable_input_vat_vnd || 0) + (rs.tax_risk_input_vat_vnd || 0))} VAT risk`;
+
+        document.getElementById("kpiStock").textContent = `${ss.stockout_risk} SKUs`;
+        document.getElementById("kpiStockSub").textContent = `${ss.dead_stock} dead stock · ${ssShift.with_variance} shift variances (${vnd(ssShift.net_variance_vnd)})`;
+
+        const flagged = (inv.data.rows || []).filter(r => r.status !== "MATCHED");
+        const tb = document.getElementById("poTableBody");
+        tb.innerHTML = flagged.map(r => {
+          const vatRisk = r.status === "TAX_RISK" ? (r.xml_total_vat || r.po_total_vat || 0) : (r.unclaimable_input_vat_vnd || 0);
+          const impact = r.exposure_incl_vat > 0
+            ? `<strong style="color:var(--rose)">+${vnd(r.exposure_incl_vat)}</strong>`
+            : vatRisk > 0
+              ? `<span style="color:var(--amber)">${vnd(vatRisk)} VAT</span>`
+              : `<span style="color:var(--muted)">0 ₫</span>`;
+          return `<tr>
+            <td class="num"><strong>${esc(r.po_id)}</strong><br><span style="color:var(--muted);font-size:11.5px">${esc(r.invoice_id || "— missing —")}</span></td>
+            <td>${badgeFor(r.status, r.severity)}</td>
+            <td>${esc(r.supplier_name || r.seller_name || "")}</td>
+            <td>${esc(r.explanation || "")}</td>
+            <td class="right num">${impact}</td>
+            <td class="no-print"><a class="btn" style="padding:4px 9px;font-size:12px" href="/#invoices?open=${encodeURIComponent(r.po_id)}">Inspect</a></td>
+          </tr>`;
+        }).join("") || `<tr><td colspan="6">No flagged POs.</td></tr>`;
+      } catch (err) {
+        document.getElementById("poTableBody").innerHTML = `<tr><td colspan="6" style="color:var(--rose)">Failed to load live API data: ${esc(err.message)}</td></tr>`;
+      }
+      document.body.dataset.wtReady = "true";
+    }
+
+    document.querySelectorAll(".lang-toggle button").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    hydrate();
+  </script>
+</body>
+</html>

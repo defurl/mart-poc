@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-005">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TSM</KHHDon>
+      <SHDon>00000181</SHDon>
+      <NLap>2026-12-09</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-005 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-005</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty CP Thực Phẩm Tiện Lợi Sao Mai</Ten>
+        <MST>0106223344</MST>
+        <DChi>Số 45 Phố Nguyễn Văn Linh, Long Biên, Hà Nội</DChi>
+        <SDThoai>02432808705</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC02-0009</MHHDVu>
+          <THHDVu>Mì ăn liền Hảo Hảo hương vị tôm chua cay gói 75g (thùng 30 gói)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>10</SLuong>
+          <DGia>105000</DGia>
+          <ThTien>1050000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>84000</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC02-0010</MHHDVu>
+          <THHDVu>Mì khoai tây Omachi xốt bò hầm gói 80g (thùng 30 gói)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>4</SLuong>
+          <DGia>193500</DGia>
+          <ThTien>774000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>61920</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>1824000</ThTien>
+            <TThue>145920</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>1824000</TgTCThue>
+        <TgTThue>145920</TgTThue>
+        <TgTTTBSo>1969920</TgTTTBSo>
+        <TgTTTBChu>Một triệu chín trăm sáu mươi chín nghìn chín trăm hai mươi đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>006F449388823DC059F49AA134DD06D3F4</MCCQT>
+</HDon>

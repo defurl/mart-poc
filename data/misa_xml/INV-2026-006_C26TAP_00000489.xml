@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-006">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TAP</KHHDon>
+      <SHDon>00000489</SHDon>
+      <NLap>2026-12-12</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-006 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-006</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Hóa Mỹ Phẩm Gia Dụng An Phát</Ten>
+        <MST>0101667788</MST>
+        <DChi>Số 120 Đường Hoàng Quốc Việt, Cầu Giấy, Hà Nội</DChi>
+        <SDThoai>02444994441</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC06-0033</MHHDVu>
+          <THHDVu>Kem đánh răng Colgate MaxFresh bạc hà tuýp 180g (lốc 6 hộp)</THHDVu>
+          <DVTinh>lốc</DVTinh>
+          <SLuong>4</SLuong>
+          <DGia>135900</DGia>
+          <ThTien>543600</ThTien>
+          <TSuat>10%</TSuat>
+          <TThue>54360</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC06-0034</MHHDVu>
+          <THHDVu>Xà bông cục Lifebuoy bảo vệ vượt trội 90g (lốc 4 bánh)</THHDVu>
+          <DVTinh>lốc</DVTinh>
+          <SLuong>6</SLuong>
+          <DGia>42000</DGia>
+          <ThTien>252000</ThTien>
+          <TSuat>10%</TSuat>
+          <TThue>25200</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>3</STT>
+          <MHHDVu>NCC06-0038</MHHDVu>
+          <THHDVu>Gel rửa tay khô kháng khuẩn chai 100ml (thùng 24 chai)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>2</SLuong>
+          <DGia>411600</DGia>
+          <ThTien>823200</ThTien>
+          <TSuat>10%</TSuat>
+          <TThue>82320</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>10%</TSuat>
+            <ThTien>1618800</ThTien>
+            <TThue>161880</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>1618800</TgTCThue>
+        <TgTThue>161880</TgTThue>
+        <TgTTTBSo>1780680</TgTTTBSo>
+        <TgTTTBChu>Một triệu bảy trăm tám mươi nghìn sáu trăm tám mươi đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>0051BA7F37538AD7C726602014A0FC7D41</MCCQT>
+</HDon>

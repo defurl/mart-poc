@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "zmart-store-manager-poc": {
+      "command": "C:\\Users\\zilus\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "args": [
+        "D:\\CODE\\store-manager-poc\\mcp_server.py"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

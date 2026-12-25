@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-007">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26THH</KHHDon>
+      <SHDon>00000246</SHDon>
+      <NLap>2026-12-12</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-007 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-007</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Phân Phối Sữa Hồng Hà</Ten>
+        <MST>0107334455</MST>
+        <DChi>Số 9 Đường Phạm Văn Đồng, Bắc Từ Liêm, Hà Nội</DChi>
+        <SDThoai>02436161999</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC03-0015</MHHDVu>
+          <THHDVu>Sữa tiệt trùng Vinamilk 100% Sữa Tươi có đường hộp giấy 180ml (lốc 4 hộp)</THHDVu>
+          <DVTinh>lốc</DVTinh>
+          <SLuong>12</SLuong>
+          <DGia>24800</DGia>
+          <ThTien>297600</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>23808</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC03-0018</MHHDVu>
+          <THHDVu>Sữa chua ăn Vinamilk có đường hộp 100g (thùng 48 hộp)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>2</SLuong>
+          <DGia>218400</DGia>
+          <ThTien>436800</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>34944</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>734400</ThTien>
+            <TThue>58752</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>734400</TgTCThue>
+        <TgTThue>58752</TgTThue>
+        <TgTTTBSo>793152</TgTTTBSo>
+        <TgTTTBChu>Bảy trăm chín mươi ba nghìn một trăm năm mươi hai đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>00D0268852FBC40CEB408DB617779F8752</MCCQT>
+</HDon>

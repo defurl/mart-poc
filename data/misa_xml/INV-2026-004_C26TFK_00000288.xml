@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-004">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TFK</KHHDon>
+      <SHDon>00000288</SHDon>
+      <NLap>2026-12-06</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-004 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-004</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty CP Chuỗi Cung Ứng Fresh Kitchen</Ten>
+        <MST>0109556677</MST>
+        <DChi>Số 3 Phố Duy Tân, Cầu Giấy, Hà Nội</DChi>
+        <SDThoai>02456736590</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC05-0028</MHHDVu>
+          <THHDVu>Cơm nắm onigiri nhân cá hồi 110g (khay 12 cái)</THHDVu>
+          <DVTinh>hộp</DVTinh>
+          <SLuong>10</SLuong>
+          <DGia>206400</DGia>
+          <ThTien>2064000</ThTien>
+          <TSuat>0%</TSuat>
+          <TThue>0</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC05-0030</MHHDVu>
+          <THHDVu>Bánh bao nhân thịt trứng cút hấp sẵn 150g (khay 12 cái)</THHDVu>
+          <DVTinh>hộp</DVTinh>
+          <SLuong>8</SLuong>
+          <DGia>143400</DGia>
+          <ThTien>1147200</ThTien>
+          <TSuat>0%</TSuat>
+          <TThue>0</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>3</STT>
+          <MHHDVu>NCC05-0027</MHHDVu>
+          <THHDVu>Cà phê sữa đá Highlands Coffee lon 235ml (thùng 24 lon)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>3</SLuong>
+          <DGia>259200</DGia>
+          <ThTien>777600</ThTien>
+          <TSuat>10%</TSuat>
+          <TThue>77760</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>0%</TSuat>
+            <ThTien>3211200</ThTien>
+            <TThue>0</TThue>
+          </LTSuat>
+          <LTSuat>
+            <TSuat>10%</TSuat>
+            <ThTien>777600</ThTien>
+            <TThue>77760</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>3988800</TgTCThue>
+        <TgTThue>77760</TgTThue>
+        <TgTTTBSo>4066560</TgTTTBSo>
+        <TgTTTBChu>Bốn triệu không trăm sáu mươi sáu nghìn năm trăm sáu mươi đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>00519356E605C61E7435424443076C7EC8</MCCQT>
+</HDon>

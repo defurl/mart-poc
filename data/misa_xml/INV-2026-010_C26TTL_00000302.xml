@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-010">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TTL</KHHDon>
+      <SHDon>00000302</SHDon>
+      <NLap>2026-12-18</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-010 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-010</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Phân Phối Nước Giải Khát Thăng Long</Ten>
+        <MST>0105112233</MST>
+        <DChi>Lô B2, KCN Sài Đồng B, Long Biên, Hà Nội</DChi>
+        <SDThoai>02460054659</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC01-0003</MHHDVu>
+          <THHDVu>Nước tăng lực Red Bull lon 250ml (thùng 24 lon)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>6</SLuong>
+          <DGia>188400</DGia>
+          <ThTien>1130400</ThTien>
+          <TSuat>10%</TSuat>
+          <TThue>113040</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC01-0005</MHHDVu>
+          <THHDVu>Nước khoáng thiên nhiên La Vie chai 500ml (thùng 24 chai)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>5</SLuong>
+          <DGia>100800</DGia>
+          <ThTien>504000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>40320</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>3</STT>
+          <MHHDVu>NCC01-0007</MHHDVu>
+          <THHDVu>Trà xanh Không Độ vị chanh chai PET 455ml (thùng 24 chai)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>4</SLuong>
+          <DGia>171600</DGia>
+          <ThTien>686400</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>54912</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>1190400</ThTien>
+            <TThue>95232</TThue>
+          </LTSuat>
+          <LTSuat>
+            <TSuat>10%</TSuat>
+            <ThTien>1130400</ThTien>
+            <TThue>113040</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>2320800</TgTCThue>
+        <TgTThue>208272</TgTThue>
+        <TgTTTBSo>2529072</TgTTTBSo>
+        <TgTTTBChu>Hai triệu năm trăm hai mươi chín nghìn không trăm bảy mươi hai đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>003607D0D43EEF3ED3EF5274FF103662C4</MCCQT>
+</HDon>

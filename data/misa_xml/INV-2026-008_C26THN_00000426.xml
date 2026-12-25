@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-008">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26THN</KHHDon>
+      <SHDon>00000426</SHDon>
+      <NLap>2026-12-15</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-008 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-008</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Thương Mại Bánh Kẹo Hạt Ngon Phương Nam</Ten>
+        <MST>0108445566</MST>
+        <DChi>Số 77 Đường Giải Phóng, Hoàng Mai, Hà Nội</DChi>
+        <SDThoai>02407745589</SDThoai>
+        <RiskStatus>WARNING</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC04-0021</MHHDVu>
+          <THHDVu>Snack tôm cay Oishi gói 42g (thùng 24 gói)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>4</SLuong>
+          <DGia>96000</DGia>
+          <ThTien>384000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>30720</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC04-0022</MHHDVu>
+          <THHDVu>Snack khoai tây Poca vị bò lúc lắc gói 52g (thùng 24 gói)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>3</SLuong>
+          <DGia>189600</DGia>
+          <ThTien>568800</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>45504</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>3</STT>
+          <MHHDVu>NCC04-0023</MHHDVu>
+          <THHDVu>Bánh ChocoPie Orion hộp 12 cái 396g (thùng 24 hộp)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>1</SLuong>
+          <DGia>987600</DGia>
+          <ThTien>987600</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>79008</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>1940400</ThTien>
+            <TThue>155232</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>1940400</TgTCThue>
+        <TgTThue>155232</TgTThue>
+        <TgTTTBSo>2095632</TgTTTBSo>
+        <TgTTTBChu>Hai triệu không trăm chín mươi lăm nghìn sáu trăm ba mươi hai đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>005402BA235F7EBAA9AB78D52C13DFD1B4</MCCQT>
+</HDon>

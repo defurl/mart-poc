@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-001">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TTL</KHHDon>
+      <SHDon>00000282</SHDon>
+      <NLap>2026-12-02</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-001 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-001</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Phân Phối Nước Giải Khát Thăng Long</Ten>
+        <MST>0105112233</MST>
+        <DChi>Lô B2, KCN Sài Đồng B, Long Biên, Hà Nội</DChi>
+        <SDThoai>02400354675</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC01-0002</MHHDVu>
+          <THHDVu>Nước ngọt có gas Pepsi Cola lon 330ml (thùng 24 lon)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>5</SLuong>
+          <DGia>168000</DGia>
+          <ThTien>840000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>67200</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC01-0004</MHHDVu>
+          <THHDVu>Nước uống đóng chai Aquafina 500ml (thùng 24 chai)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>8</SLuong>
+          <DGia>100800</DGia>
+          <ThTien>806400</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>64512</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>1646400</ThTien>
+            <TThue>131712</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>1646400</TgTCThue>
+        <TgTThue>131712</TgTThue>
+        <TgTTTBSo>1778112</TgTTTBSo>
+        <TgTTTBChu>Một triệu bảy trăm bảy mươi tám nghìn một trăm mười hai đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>0088C695E54EE6EDE7FC7A61768F8455A4</MCCQT>
+</HDon>

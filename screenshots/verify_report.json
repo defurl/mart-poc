@@ -1,0 +1,152 @@
+{
+  "static": {
+    "files": {
+      "index.html": 6815,
+      "styles.css": 31683,
+      "app.js": 91960,
+      "claude_desktop_config.json": 296
+    },
+    "external_urls": [],
+    "node_check": {
+      "ran": true,
+      "ok": true,
+      "returncode": 0,
+      "stderr": ""
+    }
+  },
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "http": {
+    "/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 6815,
+      "matches_index_html": true
+    },
+    "/static/styles.css": {
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "bytes": 31683
+    },
+    "/static/app.js": {
+      "status": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "bytes": 91960
+    },
+    "/static/claude_desktop_config.json": {
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 296
+    }
+  },
+  "views": [
+    {
+      "name": "01_overview_desktop.png",
+      "url": "#overview",
+      "window": "1440x1120",
+      "screenshot_ok": true,
+      "screenshot_bytes": 175308,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "02_overview_vi_desktop.png",
+      "url": "#overview?lang=vi",
+      "window": "1440x1120",
+      "screenshot_ok": true,
+      "screenshot_bytes": 179737,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "03_sales_shifts_desktop.png",
+      "url": "#sales?days=21",
+      "window": "1440x1220",
+      "screenshot_ok": true,
+      "screenshot_bytes": 166703,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "04_inventory_reorder_desktop.png",
+      "url": "#inventory",
+      "window": "1440x1280",
+      "screenshot_ok": true,
+      "screenshot_bytes": 216629,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "05_invoices_drawer_compare_desktop.png",
+      "url": "#invoices?open=PO-2026-003",
+      "window": "1440x1060",
+      "screenshot_ok": true,
+      "screenshot_bytes": 159419,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "06_invoices_drawer_xml_desktop.png",
+      "url": "#invoices?open=PO-2026-007&tab=xml",
+      "window": "1440x1060",
+      "screenshot_ok": true,
+      "screenshot_bytes": 188799,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "07_chat_tool_trace_desktop.png",
+      "url": "#chat?prompt=Any+supplier+overcharging+us%3F",
+      "window": "1440x1100",
+      "screenshot_ok": true,
+      "screenshot_bytes": 217386,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "08_mcp_modal_desktop.png",
+      "url": "#overview?mcp=1",
+      "window": "1440x980",
+      "screenshot_ok": true,
+      "screenshot_bytes": 206199,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "09_overview_mobile.png",
+      "url": "#overview",
+      "window": "430x950",
+      "screenshot_ok": true,
+      "screenshot_bytes": 48724,
+      "app_ready": "true",
+      "app_error": null,
+      "missing_markers": [],
+      "ok": true,
+      "error": null
+    }
+  ],
+  "all_ok": true
+}

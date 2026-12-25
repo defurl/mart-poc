@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Secrets & local config
+.env
+.env.*
+.claude/settings.local.json
+
+# Runtime logs & bridge chat uploads
+logs_web_server.log
+*.log
+.bridge_uploads/
+
+# OS / temp files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

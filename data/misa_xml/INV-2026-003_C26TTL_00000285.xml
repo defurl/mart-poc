@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-003">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TTL</KHHDon>
+      <SHDon>00000285</SHDon>
+      <NLap>2026-12-05</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-003 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-003</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty TNHH Phân Phối Nước Giải Khát Thăng Long</Ten>
+        <MST>0105112233</MST>
+        <DChi>Lô B2, KCN Sài Đồng B, Long Biên, Hà Nội</DChi>
+        <SDThoai>02486410784</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC01-0001</MHHDVu>
+          <THHDVu>Nước giải khát có gas Coca-Cola Sleek lon 320ml (thùng 24 lon)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>10</SLuong>
+          <DGia>180630</DGia>
+          <ThTien>1806300</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>144504</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC01-0006</MHHDVu>
+          <THHDVu>Nước tăng lực Sting Gold hương nhân sâm lon 330ml (thùng 24 lon)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>6</SLuong>
+          <DGia>186000</DGia>
+          <ThTien>1116000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>89280</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>2922300</ThTien>
+            <TThue>233784</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>2922300</TgTCThue>
+        <TgTThue>233784</TgTThue>
+        <TgTTTBSo>3156084</TgTTTBSo>
+        <TgTTTBChu>Ba triệu một trăm năm mươi sáu nghìn không trăm tám mươi bốn đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>00986BA7DBB63130109CF8E6E800242F76</MCCQT>
+</HDon>

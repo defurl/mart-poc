@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="DLHDon-PO-2026-011">
+    <TTChung>
+      <PBan>2.1.0</PBan>
+      <THDon>HÓA ĐƠN GIÁ TRỊ GIA TĂNG</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TFK</KHHDon>
+      <SHDon>00000293</SHDon>
+      <NLap>2026-12-20</NLap>
+      <DVTTe>VND</DVTTe>
+      <TGia>1</TGia>
+      <HTTToan>TM/CK</HTTToan>
+      <MSTTCGP>0101243150</MSTTCGP>
+      <GChu>Giao hàng theo đơn đặt hàng PO-2026-011 của Z-Mart Demo</GChu>
+      <TTKhac>
+        <TTin>
+          <TTruong>SoPO</TTruong>
+          <KDLieu>string</KDLieu>
+          <DLieu>PO-2026-011</DLieu>
+        </TTin>
+      </TTKhac>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>Công ty CP Chuỗi Cung Ứng Fresh Kitchen</Ten>
+        <MST>0109556677</MST>
+        <DChi>Số 3 Phố Duy Tân, Cầu Giấy, Hà Nội</DChi>
+        <SDThoai>02448346219</SDThoai>
+        <RiskStatus>OK</RiskStatus>
+      </NBan>
+      <NMua>
+        <Ten>Công ty TNHH Z-Mart Demo</Ten>
+        <MST>0110999888</MST>
+        <DChi>Số 1 Phố Trần Đăng Ninh, Dịch Vọng, Cầu Giấy, Hà Nội</DChi>
+        <HVTNMHang>Lê Thị Minh Hằng</HVTNMHang>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>1</STT>
+          <MHHDVu>NCC05-0028</MHHDVu>
+          <THHDVu>Cơm nắm onigiri nhân cá hồi 110g (khay 12 cái)</THHDVu>
+          <DVTinh>hộp</DVTinh>
+          <SLuong>12</SLuong>
+          <DGia>206400</DGia>
+          <ThTien>2476800</ThTien>
+          <TSuat>0%</TSuat>
+          <TThue>0</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>2</STT>
+          <MHHDVu>NCC05-0029</MHHDVu>
+          <THHDVu>Xúc xích tiệt trùng Vissan heo 40g (hộp 12 cây)</THHDVu>
+          <DVTinh>hộp</DVTinh>
+          <SLuong>6</SLuong>
+          <DGia>65400</DGia>
+          <ThTien>392400</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>31392</TThue>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat>
+          <STT>3</STT>
+          <MHHDVu>NCC05-0032</MHHDVu>
+          <THHDVu>Nước dừa xiêm xanh nguyên chất Cocoxim hộp 330ml (thùng 24 hộp)</THHDVu>
+          <DVTinh>thùng</DVTinh>
+          <SLuong>2</SLuong>
+          <DGia>264000</DGia>
+          <ThTien>528000</ThTien>
+          <TSuat>8%</TSuat>
+          <TThue>42240</TThue>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat>
+            <TSuat>0%</TSuat>
+            <ThTien>2476800</ThTien>
+            <TThue>0</TThue>
+          </LTSuat>
+          <LTSuat>
+            <TSuat>8%</TSuat>
+            <ThTien>920400</ThTien>
+            <TThue>73632</TThue>
+          </LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>3397200</TgTCThue>
+        <TgTThue>73632</TgTThue>
+        <TgTTTBSo>3470832</TgTTTBSo>
+        <TgTTTBChu>Ba triệu bốn trăm bảy mươi nghìn tám trăm ba mươi hai đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>0000C8959E84849BA71B5C8020204F723A</MCCQT>
+</HDon>

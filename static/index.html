@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Z-Mart Demo · Manager Helper AI</title>
+  <meta name="description" content="Offline retail-ops dashboard POC (synthetic data)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M10 10h12L10 22h12' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-app-ready="false">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#0F766E"/>
+        <path d="M10 10h12L10 22h12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-name" id="brandName">Z-Mart Demo</div>
+        <div class="brand-sub" data-i18n="brand_sub">Manager Helper AI</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span class="nav-label" data-i18n="nav_overview">Overview</span>
+      </a>
+      <a href="#sales" data-view="sales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+        <span class="nav-label" data-i18n="nav_sales">Sales &amp; Shifts</span>
+      </a>
+      <a href="#inventory" data-view="inventory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+        <span class="nav-label" data-i18n="nav_inventory">Inventory &amp; Reorder</span>
+        <span class="badge-count amber" id="badgeInventory" hidden></span>
+      </a>
+      <a href="#invoices" data-view="invoices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        <span class="nav-label" data-i18n="nav_invoices">Invoices &amp; Audit</span>
+        <span class="badge-count rose" id="badgeInvoices" hidden></span>
+      </a>
+      <a href="#chat" data-view="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+        <span class="nav-label" data-i18n="nav_chat">Manager AI Chat</span>
+        <span class="dot-teal" aria-hidden="true"></span>
+      </a>
+      <a href="/static/walkthrough.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span class="nav-label">Demo Walkthrough ↗</span>
+      </a>
+    </nav>
+    <div class="side-foot" id="sideFoot">
+      <div><strong id="footBranch">Cầu Giấy · POC Branch</strong></div>
+      <div id="footSource">SQLite Mock · 10 XMLs</div>
+      <div class="ok" id="footPii">PII Scrubbed ✓</div>
+    </div>
+  </aside>
+  <div class="backdrop" id="navBackdrop"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="title-block">
+        <h1 id="viewTitle">Overview</h1>
+        <p id="viewSub"></p>
+      </div>
+      <div class="top-actions">
+        <span class="chip date-chip" id="dateChip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <time id="dateRange">…</time>
+        </span>
+        <span class="chip pill-synth" data-i18n="synthetic_pill">POC · SYNTHETIC DATA</span>
+        <a class="btn btn-sm" href="/static/walkthrough.html" target="_blank" rel="noopener" style="text-decoration:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Walkthrough</span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="vi">VI</button>
+        </div>
+        <button class="btn btn-sm" type="button" id="mcpBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg>
+          <span data-i18n="mcp_setup">MCP Setup</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <section class="view" id="view-overview" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-sales" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-inventory" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-invoices" aria-labelledby="viewTitle"></section>
+      <section class="view" id="view-chat" aria-labelledby="viewTitle"></section>
+    </main>
+  </div>
+
+  <!-- Invoice detail drawer -->
+  <div class="overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head" id="drawerHead"></div>
+    <div class="tabs" id="drawerTabs" role="tablist"></div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- MCP setup modal -->
+  <div class="overlay" id="modalOverlay"></div>
+  <div class="modal" id="mcpModal" role="dialog" aria-modal="true" aria-labelledby="mcpTitle" aria-hidden="true">
+    <div class="modal-head">
+      <h2 id="mcpTitle" data-i18n="mcp_title">Connect Claude Desktop (MCP)</h2>
+      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="mcpBody"></div>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
